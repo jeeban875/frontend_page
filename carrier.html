@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Careers | Booking</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --indigo:#0b2a6f;
+  --indigo-d:#071a4a;
+  --coral:#ff6b35;
+  --sun:#ffb703;
+  --mint:#06b6d4;
+  --sky:#38bdf8;
+  --leaf:#10b981;
+  --maroon:#7c3aed;
+  --ink:#0f172a;
+  --muted:#5b6479;
+  --bg:#ffffff;
+  --alt:#eef4ff;
+  --line:#dde6f5;
+  --radius:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',sans-serif;color:var(--ink);background:var(--bg);line-height:1.65;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+ul{list-style:none}
+.container{max-width:1180px;margin:0 auto;padding:0 24px}
+
+/* ---------- NAVBAR ---------- */
+.navbar{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);height:78px;transition:box-shadow .3s}
+.navbar.scrolled{box-shadow:0 4px 24px rgba(20,20,43,.1)}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:78px}
+.logo{font-weight:800;font-size:1.7rem;color:var(--indigo);letter-spacing:-1px}
+.logo span{background:var(--coral);color:#fff;padding:0 9px;border-radius:10px;margin-left:4px;font-style:italic}
+.navbar nav{display:flex;align-items:center;gap:30px;font-weight:500;font-size:.95rem}
+.navbar nav a:hover{color:var(--coral)}
+.nav-cta{background:var(--indigo);color:#fff;padding:10px 20px;border-radius:999px}
+.nav-cta:hover{background:var(--coral);color:#fff!important}
+.menu-btn{display:none;background:none;border:none;font-size:1.7rem;cursor:pointer;color:var(--indigo)}
+
+/* ---------- BUTTONS ---------- */
+.btn{display:inline-block;padding:16px 42px;border-radius:999px;font-weight:700;font-size:.95rem;letter-spacing:.5px;border:none;cursor:pointer;transition:.25s}
+.btn-white{background:#fff;color:var(--indigo)}
+.btn-white:hover{background:var(--sun);transform:translateY(-3px)}
+.btn-primary{background:linear-gradient(135deg,#ff6b35,#ff3d71);color:#fff;box-shadow:0 10px 24px -10px #ff3d71}
+.btn-primary:hover{background:var(--indigo);box-shadow:0 14px 28px -10px var(--indigo);transform:translateY(-3px)}
+
+/* ---------- HERO ---------- */
+.hero{position:relative;min-height:620px;display:flex;flex-direction:column;justify-content:flex-end;color:#fff;
+  background:
+    radial-gradient(circle at 80% 20%,rgba(255,255,255,.25),transparent 40%),
+    linear-gradient(135deg,#071a4a 0%,#1d4ed8 55%,#06b6d4 100%);
+  overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 12% 88%,rgba(255,183,3,.35),transparent 40%),radial-gradient(circle at 88% 12%,rgba(255,107,53,.35),transparent 40%)}
+.hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,26,74,.05),rgba(7,26,74,.35))}
+.hero-content{position:relative;z-index:2;padding-bottom:40px;padding-top:120px}
+.hero h1{font-size:3.6rem;line-height:1.1;font-weight:800;letter-spacing:-1.5px;margin-bottom:16px}
+.hero h1 span{color:var(--sun)}
+.hero p{max-width:520px;font-size:1.1rem;opacity:.92;margin-bottom:30px}
+.hero-stats{position:relative;z-index:2;display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding-bottom:34px}
+.hero-stats div{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(8px);border-radius:16px;padding:16px 20px}
+.hero-stats b{font-size:1.8rem;font-weight:800;display:block;line-height:1.2}
+.hero-stats span{font-size:.85rem;opacity:.9}
+
+/* ---------- SECTION BASICS ---------- */
+.section{padding:90px 0;position:relative}
+.section.alt{background:var(--alt)}
+.tag{display:inline-block;background:linear-gradient(135deg,#ff6b35,#ff3d71);color:#fff;font-family:'Fredoka',sans-serif;font-weight:600;font-size:1.45rem;padding:6px 26px;border-radius:14px;transform:rotate(-2deg);margin-bottom:26px;box-shadow:0 8px 18px -8px var(--coral)}
+.dash-box{display:inline-block;border:2px dashed var(--sun);border-radius:20px;padding:26px 34px;margin-bottom:26px;max-width:100%}
+.dash-box h2{font-size:3rem;line-height:1.15;font-weight:800;letter-spacing:-1px}
+.dash-box.wide{padding-right:60px}
+.lead{max-width:660px;color:var(--muted);font-size:1.1rem;margin:0 0 14px 6px}
+.sub{color:var(--muted);margin:10px 0 40px 6px}
+.big{font-size:3rem;font-weight:800;line-height:1.15;letter-spacing:-1px}
+
+/* ---------- TEAMS STRIP ---------- */
+.team-strip{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:16px;margin-top:50px}
+.team-photo{height:210px;border-radius:22px;display:flex;align-items:flex-end;padding:18px;color:#fff;font-weight:700;font-size:1.1rem;transition:.3s}
+.team-photo:hover{transform:translateY(-8px) rotate(-1deg)}
+.t1{background:linear-gradient(135deg,#00b4d8,#0077b6)}
+.t2{background:linear-gradient(135deg,#8e44ad,#3b3a8f)}
+.t3{background:linear-gradient(135deg,#ff8a5c,#ff5a5f)}
+.t4{background:linear-gradient(135deg,#18b6a4,#0e7c70)}
+
+/* ---------- EVP ---------- */
+.evp-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.evp{color:#fff;border-radius:22px;padding:34px 26px;min-height:240px;display:flex;flex-direction:column;justify-content:space-between;transition:.3s}
+.evp:hover{transform:translateY(-10px);box-shadow:0 24px 40px -22px rgba(20,20,43,.5)}
+.evp-ico{font-size:2.4rem;background:rgba(255,255,255,.2);width:66px;height:66px;display:grid;place-items:center;border-radius:18px}
+.evp p{font-size:1.15rem;font-weight:600;line-height:1.4}
+.c1{background:var(--maroon)}.c2{background:#4b5a9b}.c3{background:var(--leaf)}.c4{background:var(--sky)}
+
+/* ---------- BENEFITS ---------- */
+.benefits{background:linear-gradient(135deg,#071a4a,#1e3a8a);overflow:hidden;padding-bottom:110px}
+.benefits .tag{background:var(--coral)}
+.benefits .big{color:#fff}
+.benefits .big em{font-style:normal;color:var(--sun)}
+.benefit-wrap{position:relative}
+.benefit-track{display:flex;padding:70px 24px 34px;overflow-x:auto;scrollbar-width:none;cursor:grab}
+.benefit-track::-webkit-scrollbar{display:none}
+.b-circle{flex:0 0 210px;height:210px;border-radius:50%;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;font-weight:600;color:var(--indigo);text-align:center;padding:20px;position:relative;margin-right:34px;transition:.3s}
+.b-circle::before{content:"";position:absolute;inset:-14px;border:2px dashed var(--sun);border-radius:50%;opacity:.7}
+.b-circle span{font-size:2.4rem}
+.b-circle:hover{transform:scale(1.07)}
+.b-circle.dark{background:var(--sun);color:#0b1f4b}
+
+/* ---------- CULTURE ---------- */
+.culture-gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:20px}
+.gal{height:260px;border-radius:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:4rem;color:#fff;gap:10px;transition:.3s}
+.gal small{font-size:.95rem;font-weight:600}
+.gal:hover{transform:scale(1.04)}
+.g1{background:linear-gradient(140deg,#ff8a5c,#ff5a5f)}
+.g2{background:linear-gradient(140deg,#4da3df,#3b3a8f)}
+.g3{background:linear-gradient(140deg,#6a9f58,#18b6a4)}
+.g4{background:linear-gradient(140deg,#ffc233,#f58a1f)}
+
+/* ---------- INCLUSIVITY ---------- */
+.inclusive{background:linear-gradient(135deg,#06b6d4,#2563eb);color:#fff}
+.inclusive .tag{background:var(--coral)}
+.big.white{color:#fff;margin-bottom:46px}
+.big em{font-style:normal;color:var(--sun)}
+.incl-wrap{position:relative;display:flex;align-items:flex-end}
+.incl-img{width:52%;height:340px;border-radius:24px;background:linear-gradient(135deg,#d9f2f8,#fff);display:grid;place-items:center;font-size:5rem}
+.incl-card{background:linear-gradient(135deg,#ff6b35,#ff3d71);margin-left:-60px;margin-bottom:-40px;padding:44px;border-radius:24px;flex:1;box-shadow:0 20px 40px -20px rgba(0,0,0,.4)}
+.incl-card h3{font-size:1.7rem;margin-bottom:12px}
+.incl-card p{opacity:.95}
+
+/* ---------- LEADERS ---------- */
+.leaders{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:20px}
+.leader{background:#fff;border:1px solid var(--line);border-radius:24px;padding:34px 28px;text-align:center;transition:.3s}
+.leader:hover{transform:translateY(-8px);box-shadow:0 24px 40px -24px rgba(59,58,143,.5)}
+.avatar{width:120px;height:120px;border-radius:50%;margin:0 auto 18px;display:grid;place-items:center;font-size:3rem;font-weight:800;color:#fff}
+.a1{background:linear-gradient(135deg,#ff5a5f,#ff8a5c)}
+.a2{background:linear-gradient(135deg,#3b3a8f,#4da3df)}
+.a3{background:linear-gradient(135deg,#18b6a4,#6a9f58)}
+.leader small{color:var(--coral);font-weight:600}
+.leader p{margin-top:14px;color:var(--muted);font-style:italic}
+
+/* ---------- BLOGS ---------- */
+.blog-list{display:grid;gap:34px;margin-top:20px}
+.blog{display:grid;grid-template-columns:.8fr 1.2fr;gap:36px;align-items:center}
+.blog-img{height:260px;border-radius:24px;display:grid;place-items:center;font-size:5rem;transition:.3s}
+.blog:hover .blog-img{transform:rotate(-2deg) scale(1.03)}
+.b1{background:linear-gradient(135deg,#e5d4ff,#b8c8ff)}
+.b2{background:linear-gradient(135deg,#ffd9c7,#ffb3b8)}
+.cat{color:var(--coral);font-weight:700;letter-spacing:1px}
+.blog h3{font-size:1.8rem;line-height:1.25;margin:4px 0 10px}
+.blog p{color:var(--muted)}
+.read{display:inline-block;margin-top:12px;color:var(--indigo);font-weight:700}
+.read:hover{color:var(--coral)}
+
+/* ---------- CAMPUS ---------- */
+.social{background:var(--alt)}
+.campus-cta{display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;background:var(--indigo);color:#fff;border-radius:26px;padding:40px 44px;margin-top:10px;position:relative;overflow:hidden}
+.campus-cta::after{content:"";position:absolute;width:260px;height:260px;border-radius:50%;background:var(--coral);opacity:.3;right:-70px;top:-90px}
+.campus-cta h3{font-size:1.7rem}
+.campus-cta p{opacity:.85}
+.campus-cta .btn{position:relative;z-index:1}
+
+/* ---------- FOOTER ---------- */
+footer{background:#eaf2ff;padding-top:60px}
+.foot-grid{display:grid;grid-template-columns:1.3fr 1.2fr .8fr;gap:40px;padding-bottom:50px}
+.foot-note{color:var(--muted);margin-top:10px}
+footer h5{font-size:1rem;margin-bottom:18px;letter-spacing:.5px}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px;color:var(--muted)}
+.two-col a:hover{color:var(--coral)}
+.socials{display:flex;gap:10px}
+.socials a{width:38px;height:38px;border-radius:50%;background:#fff;color:var(--coral);display:grid;place-items:center;font-weight:800;transition:.2s}
+.socials a:hover{background:var(--coral);color:#fff;transform:translateY(-3px)}
+.copyright{background:#0b2a6f;color:#fff;text-align:center;padding:16px;font-weight:600;font-size:.9rem}
+
+/* ---------- BENEFIT ARROWS ---------- */
+.b-arrow{position:absolute;top:calc(50% + 18px);transform:translateY(-50%);z-index:5;width:50px;height:50px;border-radius:50%;border:none;background:#fff;color:var(--indigo);font-size:1.2rem;cursor:pointer;box-shadow:0 10px 24px -8px rgba(0,0,0,.5);transition:.2s}
+.b-arrow:hover{background:var(--sun);transform:translateY(-50%) scale(1.1)}
+.b-arrow.prev{left:14px}.b-arrow.next{right:14px}
+
+/* ---------- EXTRA POLISH ---------- */
+.hero::after{content:"";position:absolute;width:320px;height:320px;border-radius:50%;right:6%;top:14%;background:linear-gradient(135deg,rgba(255,255,255,.2),rgba(255,255,255,0));border:1px solid rgba(255,255,255,.3);animation:float 7s ease-in-out infinite}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-26px)}}
+.hero h1 span{background:linear-gradient(90deg,#ffb703,#ff6b35);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.card:hover,.leader:hover,.evp:hover{box-shadow:0 24px 44px -22px rgba(37,99,235,.55)}
+@media(max-width:960px){.hero::after{display:none}}
+
+/* ---------- BACK TO TOP ---------- */
+#toTop{position:fixed;right:22px;bottom:22px;width:48px;height:48px;border-radius:50%;border:none;background:var(--coral);color:#fff;font-size:1.3rem;cursor:pointer;opacity:0;pointer-events:none;transition:.3s;box-shadow:0 10px 20px -8px var(--coral);z-index:99}
+#toTop.show{opacity:1;pointer-events:auto}
+
+/* ---------- SCROLL REVEAL ---------- */
+.reveal{opacity:0;transform:translateY(34px);transition:opacity .7s ease,transform .7s ease}
+.reveal.in{opacity:1;transform:none}
+
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:960px){
+  .menu-btn{display:block}
+  .navbar nav{position:absolute;top:78px;left:0;right:0;background:#fff;flex-direction:column;padding:20px 24px;gap:18px;align-items:flex-start;display:none;box-shadow:0 14px 24px rgba(0,0,0,.08)}
+  .navbar nav.open{display:flex}
+  .hero h1{font-size:2.5rem}
+  .hero-stats{grid-template-columns:1fr 1fr}
+  .dash-box h2,.big{font-size:2.1rem}
+  .team-strip,.evp-grid,.culture-gallery{grid-template-columns:1fr 1fr}
+  .leaders,.foot-grid{grid-template-columns:1fr}
+  .blog{grid-template-columns:1fr}
+  .incl-wrap{flex-direction:column;align-items:stretch}
+  .incl-img{width:100%}
+  .incl-card{margin:-40px 16px 0}
+}
+@media(max-width:560px){
+  .team-strip,.evp-grid,.culture-gallery{grid-template-columns:1fr}
+  .campus-cta{padding:30px 24px}
+}
+
+
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header class="navbar" id="navbar">
+  <div class="container nav-inner">
+    <a href="/" class="logo">Book<span>ing</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
+    <nav id="navLinks">
+      <a href="#teams">Our Teams</a>
+      <a href="#evp">Why Us</a>
+      <a href="#benefits">Benefits</a>
+      <a href="#culture">Culture</a>
+      <a href="#campus" class="nav-cta">Campus @ Booking</a>
+    </nav>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-overlay"></div>
+  <div class="container hero-content">
+    <h1>Chart Your Career <br>Journey with <span>Booking</span></h1>
+    <p>Join a team that makes travel simple, joyful and unforgettable for millions.</p>
+    <a href="#teams" class="btn btn-white">MEET OUR TEAMS</a>
+  </div>
+  <div class="hero-stats container">
+    <div><b data-count="1200">0</b><span>Teammates</span></div>
+    <div><b data-count="30">0</b><span>Cities</span></div>
+    <div><b data-count="5">0</b><span>Million+ Travellers</span></div>
+    <div><b data-count="48">0</b><span>Rating (x10)</span></div>
+  </div>
+</section>
+
+<!-- MEET OUR TEAMS -->
+<section id="teams" class="section">
+  <div class="container">
+    <span class="tag">Meet Our Teams</span>
+    <div class="dash-box">
+      <h2>Find Your Tribe &amp; <br>Grow Together</h2>
+    </div>
+    <p class="lead">We are dreamers, builders and problem-solvers who love reshaping how people travel. We celebrate diversity, spark creativity and move forward through collaboration.</p>
+    <p class="lead">Together, let's aim high with a spirit that powers our shared success.</p>
+
+    <div class="team-strip">
+      <div class="team-photo t1">💻 Tech</div>
+      <div class="team-photo t2">🎨 Design</div>
+      <div class="team-photo t3">📣 Marketing</div>
+      <div class="team-photo t4">🤝 Operations</div>
+    </div>
+  </div>
+</section>
+
+<!-- EVP -->
+<section id="evp" class="section alt">
+  <div class="container">
+    <span class="tag">What You Get</span>
+    <div class="dash-box wide">
+      <h2>You and Us, Limitless Together</h2>
+    </div>
+    <p class="sub">With us, you get</p>
+    <div class="evp-grid">
+      <div class="evp c1"><div class="evp-ico">📈</div><p>Well-planned Career Growth Paths</p></div>
+      <div class="evp c2"><div class="evp-ico">⚡</div><p>Great Pace, Flexibility &amp; Agility</p></div>
+      <div class="evp c3"><div class="evp-ico">😊</div><p>Meaningful Perks &amp; Fun at Work</p></div>
+      <div class="evp c4"><div class="evp-ico">🛠️</div><p>Modern Technology &amp; Product Platforms</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- BENEFITS -->
+<section id="benefits" class="section benefits">
+  <div class="container">
+    <span class="tag">Why Booking?</span>
+    <h2 class="big">Endless Opportunities, <br><em>Endless Benefits</em></h2>
+  </div>
+  <div class="benefit-wrap">
+    <button class="b-arrow prev" id="bPrev" aria-label="Previous">&#10094;</button>
+    <div class="benefit-track" id="benefitTrack">
+    <div class="b-circle"><span>🏠</span>Hybrid Work</div>
+    <div class="b-circle"><span>📊</span>Employee Stocks</div>
+    <div class="b-circle"><span>🤲</span>Volunteer Days</div>
+    <div class="b-circle"><span>👶</span>Parental Benefits</div>
+    <div class="b-circle"><span>🏥</span>Medical Coverage</div>
+    <div class="b-circle dark"><span>🧳</span>Travel Discounts</div>
+    <div class="b-circle"><span>📚</span>Learning Budget</div>
+    <div class="b-circle"><span>🍱</span>Free Meals</div>
+  </div>
+    <button class="b-arrow next" id="bNext" aria-label="Next">&#10095;</button>
+  </div>
+</section>
+
+<!-- CULTURE -->
+<section id="culture" class="section">
+  <div class="container">
+    <span class="tag">Our Culture</span>
+    <div class="dash-box">
+      <h2>Life at Booking</h2>
+    </div>
+    <div class="culture-gallery">
+      <div class="gal g1">🎉<small>Team celebrations</small></div>
+      <div class="gal g2">🏔️<small>Offsite trips</small></div>
+      <div class="gal g3">🏏<small>Sports day</small></div>
+      <div class="gal g4">💡<small>Hackathons</small></div>
+    </div>
+  </div>
+</section>
+
+<!-- INCLUSIVITY -->
+<section class="section inclusive">
+  <div class="container">
+    <span class="tag">Inclusivity</span>
+    <h2 class="big white">Where Only <em>POTENTIAL</em> Matters!</h2>
+    <div class="incl-wrap">
+      <div class="incl-img">👩‍💻👨‍💻</div>
+      <div class="incl-card">
+        <h3>A Culture of Broad Participation</h3>
+        <p>We nurture an environment where every voice matters and adds to our collective growth. Different backgrounds, abilities and perspectives make our products better for everyone.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LEADERSHIP -->
+<section class="section">
+  <div class="container">
+    <span class="tag">Leadership</span>
+    <div class="dash-box">
+      <h2>Hear from Our Leaders</h2>
+    </div>
+    <div class="leaders">
+      <article class="leader">
+        <div class="avatar a1">A</div>
+        <h4>Leader Name</h4><small>Chief Executive Officer</small>
+        <p>"We build for travellers first. Everything else follows."</p>
+      </article>
+      <article class="leader">
+        <div class="avatar a2">B</div>
+        <h4>Leader Name</h4><small>Chief Technology Officer</small>
+        <p>"Great engineering is about solving real problems simply."</p>
+      </article>
+      <article class="leader">
+        <div class="avatar a3">C</div>
+        <h4>Leader Name</h4><small>Chief People Officer</small>
+        <p>"Our people are our biggest product. We invest in them daily."</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- BLOGS -->
+<section class="section">
+  <div class="container">
+    <span class="tag">Blogs</span>
+    <div class="dash-box wide">
+      <h2>Booking Stories &amp; Blogs</h2>
+    </div>
+    <div class="blog-list">
+      <article class="blog">
+        <div class="blog-img b1">🧭</div>
+        <div>
+          <small class="cat">GROWTH</small>
+          <h3>Rewrite Your Success Story With Us</h3>
+          <p>In the world of travel, spontaneity often leads the way. The ability to adapt and embrace the unexpected is the mark of a seasoned traveller.</p>
+          <a href="#" class="read">Read more →</a>
+        </div>
+      </article>
+      <article class="blog">
+        <div class="blog-img b2">🚀</div>
+        <div>
+          <small class="cat">TECH</small>
+          <h3>How We Ship Fast Without Breaking Things</h3>
+          <p>A look inside our engineering culture, from small experiments to features used by millions every day.</p>
+          <a href="#" class="read">Read more →</a>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- CAMPUS -->
+<section id="campus" class="section social">
+  <div class="container">
+    <span class="tag">Follow Us on Social</span>
+    <div class="dash-box wide">
+      <h2>Stay Connected for Daily Updates</h2>
+    </div>
+    <div class="campus-cta">
+      <div>
+        <h3>🎓 Campus @ Booking</h3>
+        <p>Final-year student or fresher? Join our internship and graduate programs.</p>
+      </div>
+      <a href="mailto:campus@booking.com" class="btn btn-primary">Apply for Campus</a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container foot-grid">
+    <div>
+      <a href="/" class="logo">Book<span>ing</span></a>
+      <p class="foot-note">Making every journey simple and joyful.</p>
+    </div>
+    <div>
+      <h5>CAREERS @ BOOKING</h5>
+      <ul class="two-col">
+        <li><a href="#teams">About Us</a></li>
+        <li><a href="#evp">Destinations</a></li>
+        <li><a href="#teams">Our Teams</a></li>
+        <li><a href="#benefits">Tech at Booking</a></li>
+        <li><a href="#culture">Life at Booking</a></li>
+      </ul>
+    </div>
+    <div>
+      <h5>CAMPUS @ BOOKING</h5>
+      <div class="socials">
+        <a href="#" aria-label="Facebook">f</a>
+        <a href="#" aria-label="Instagram">◎</a>
+        <a href="#" aria-label="LinkedIn">in</a>
+        <a href="#" aria-label="Twitter">t</a>
+        <a href="#" aria-label="Medium">M</a>
+      </div>
+    </div>
+  </div>
+  <div class="copyright">© 2026 Booking. All Rights Reserved</div>
+</footer>
+
+<button id="toTop" aria-label="Back to top">↑</button>
+<script>
+// ---------- Navbar: shadow on scroll + mobile menu ----------
+const navbar = document.getElementById("navbar");
+const navLinks = document.getElementById("navLinks");
+document.getElementById("menuBtn").addEventListener("click", () => navLinks.classList.toggle("open"));
+navLinks.querySelectorAll("a").forEach(a => a.addEventListener("click", () => navLinks.classList.remove("open")));
+
+// ---------- Back to top ----------
+const toTop = document.getElementById("toTop");
+window.addEventListener("scroll", () => {
+  navbar.classList.toggle("scrolled", window.scrollY > 10);
+  toTop.classList.toggle("show", window.scrollY > 500);
+});
+toTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+// ---------- Scroll reveal animation ----------
+document.querySelectorAll(".section .container > *, .evp, .leader, .b-circle").forEach(el => el.classList.add("reveal"));
+const revealObs = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add("in");
+      revealObs.unobserve(e.target);
+    }
+  });
+}, { threshold: 0.12 });
+document.querySelectorAll(".reveal").forEach(el => revealObs.observe(el));
+
+// ---------- Animated counters in hero ----------
+document.querySelectorAll("[data-count]").forEach(el => {
+  const target = +el.dataset.count;
+  const suffix = target === 48 ? "" : "+";
+  let n = 0;
+  const step = Math.max(1, Math.ceil(target / 60));
+  const timer = setInterval(() => {
+    n = Math.min(n + step, target);
+    el.textContent = target === 48 ? (n / 10).toFixed(1) + "★" : n + suffix;
+    if (n >= target) clearInterval(timer);
+  }, 25);
+});
+
+// ---------- Benefits: auto-slide in an endless loop ----------
+const track = document.getElementById("benefitTrack");
+track.querySelectorAll(".b-circle").forEach(c => c.classList.remove("reveal", "in"));
+const originals = Array.from(track.children);
+originals.forEach(c => {                      // duplicate for a seamless loop
+  const copy = c.cloneNode(true);
+  copy.setAttribute("aria-hidden", "true");
+  track.appendChild(copy);
+});
+
+const SPEED = 0.7;                            // pixels per frame (bigger = faster)
+let pos = 0, extra = 0, hovering = false, dragging = false, touching = false;
+
+const setWidth = () => track.children[originals.length].offsetLeft - track.children[0].offsetLeft;
+
+function loop() {
+  const w = setWidth();
+  if (dragging || touching) {
+    pos = track.scrollLeft;                   // follow the user's own movement
+  } else {
+    if (!hovering) pos += SPEED;
+    if (Math.abs(extra) > 0.5) { const d = extra * 0.12; pos += d; extra -= d; }
+  }
+  if (w > 0) {
+    if (pos >= w) pos -= w;
+    if (pos < 0) pos += w;
+  }
+  track.scrollLeft = pos;
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+
+// arrows
+document.getElementById("bNext").addEventListener("click", () => { extra += 260; });
+document.getElementById("bPrev").addEventListener("click", () => { extra -= 260; });
+
+// pause on hover
+track.addEventListener("mouseenter", () => hovering = true);
+track.addEventListener("mouseleave", () => hovering = false);
+
+// mouse drag
+let startX = 0, startLeft = 0;
+track.addEventListener("mousedown", e => { dragging = true; startX = e.pageX; startLeft = track.scrollLeft; track.style.cursor = "grabbing"; });
+window.addEventListener("mouseup", () => { dragging = false; track.style.cursor = "grab"; });
+track.addEventListener("mousemove", e => { if (dragging) track.scrollLeft = startLeft - (e.pageX - startX); });
+
+// touch (mobile)
+track.addEventListener("touchstart", () => touching = true, { passive: true });
+track.addEventListener("touchend", () => setTimeout(() => touching = false, 1200), { passive: true });
+</script>
+</body>
+</html>
